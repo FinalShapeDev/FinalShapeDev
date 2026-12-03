@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихая форма · мастерская керамики</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f3e9;color:#302d27;font:17px/1.5 "Segoe UI",sans-serif}main,header,footer{max-width:980px;margin:auto;padding:24px}header{border-bottom:1px solid #b6aa98;display:flex;justify-content:space-between;align-items:center}a{color:inherit}h1,h2,.brand{font-family:Georgia,serif;font-weight:400}.brand{font-size:24px}h1{font-size:clamp(46px,8vw,98px);letter-spacing:-.06em;line-height:1;margin:38px 0 18px}h2{font-size:32px;margin:0 0 16px}.intro{max-width:610px}.panel{margin:40px 0 20px;background:#fffdf7;border:1px solid #d5c9b8;padding:clamp(18px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:32px}label{display:block;margin:14px 0 4px}select,input,button{font:inherit;padding:10px;width:100%;border:1px solid #ab9b88;border-radius:4px}aside{background:#e8eada;padding:24px;align-self:start}output{font-size:36px;font-family:Georgia,serif}button{background:#374a3e;color:white;cursor:pointer}footer{font-size:14px} @media(max-width:640px){.panel{grid-template-columns:1fr}header a{font-size:14px}} @media print{header a,button{display:none}.panel{break-inside:avoid}}
+</style>
+<header><span class="brand">Тихая форма</span><a href="#quote">Рассчитать тираж ↓</a></header>
+<main><h1>Керамика<br>для вашей кофейни</h1><p class="intro">Чашки и блюда небольшими партиями. Выберите изделие и тираж, чтобы получить предварительный расчёт для закупки.</p>
+<section class="panel" id="quote"><div><h2>Параметры заказа</h2>
+<label for="item">Изделие</label><select id="item"><option value="cup">Чашка «Амур» · 300 мл</option><option value="plate">Блюдо «Ладога» · 24 см</option></select>
+<label for="qty">Тираж, шт. (1–500)</label><input id="qty" type="number" value="12" min="1" max="500" step="1" required></div>
+<aside aria-live="polite"><h2>Стоимость партии</h2><output id="total"></output><p id="details"></p><button id="print" type="button">Распечатать расчёт</button></aside></section>
+<p>От 30 изделий одного вида действует скидка 10%. Доставка рассчитывается отдельно.</p></main>
+<footer>Демонстрационный проект · мастерская и цены вымышлены</footer>
+<script src="quote.js"></script>
+<script>
+const field = id => document.getElementById(id);
+const money = value => value.toLocaleString("ru-RU") + " ₽";
+function refresh() {
+  const quote = calculate(field("item").value, Number(field("qty").value));
+  field("total").textContent = quote ? money(quote.total) : "Проверьте тираж";
+  field("details").textContent = quote ? money(quote.unit) + " за штуку · скидка " + quote.discount + "%" : "Введите целое число от 1 до 500.";
+  field("print").disabled = !quote;
+}
+field("qty").addEventListener("input", refresh);
+field("item").addEventListener("change", refresh);
+field("print").addEventListener("click", () => window.print());
+refresh();
+</script></html>
